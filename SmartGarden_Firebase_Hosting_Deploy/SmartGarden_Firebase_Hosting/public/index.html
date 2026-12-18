@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Garden Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>🌱 SmartGarden</h2>
+    <nav>
+      <a class="active" href="#">Dashboard</a>
+      <a href="#monitoring">Monitoring</a>
+      <a href="#history">Riwayat Sensor</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p>IoT Smart Garden</p>
+      <small>ESP32 Monitoring System</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <div>
+        <h1>Dashboard Monitoring</h1>
+        <p>Sistem Monitoring Kelembapan Tanah Berbasis IoT</p>
+      </div>
+      <div class="connection">
+        <span class="dot" id="connectionDot"></span>
+        <span id="connectionText">Menghubungkan...</span>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <h2>Smart Garden Monitoring 🌿</h2>
+        <p>Pantau kondisi tanaman dan sistem penyiraman secara realtime.</p>
+      </div>
+      <div class="plant-icon">🌳</div>
+    </section>
+
+    <section class="cards" id="monitoring">
+      <article class="card">
+        <div class="card-top"><span>Kelembapan Tanah</span><span class="icon green">💧</span></div>
+        <h2 id="soil">--%</h2><p id="soilStatus">Menunggu data...</p>
+      </article>
+      <article class="card">
+        <div class="card-top"><span>Suhu Udara</span><span class="icon orange">🌡️</span></div>
+        <h2 id="temperature">--°C</h2><p>Sensor DHT22</p>
+      </article>
+      <article class="card">
+        <div class="card-top"><span>Kelembapan Udara</span><span class="icon blue">☁️</span></div>
+        <h2 id="humidity">--%</h2><p>Sensor DHT22</p>
+      </article>
+      <article class="card">
+        <div class="card-top"><span>Status Pompa</span><span class="icon purple">⚡</span></div>
+        <h2 id="pump">--</h2><p id="pumpStatus">Menunggu data...</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel" id="history">
+        <div class="panel-header">
+          <div><h3>Grafik Kelembapan Tanah</h3><p>Riwayat pembacaan sensor selama halaman terbuka</p></div>
+          <span class="live">● LIVE</span>
+        </div>
+        <canvas id="soilChart"></canvas>
+      </article>
+
+      <article class="panel">
+        <h3>Status Smart Garden</h3>
+        <p class="subtitle">Kondisi sistem penyiraman</p>
+        <div class="status-box"><span>Kelembapan Tanah</span><strong id="soilCondition">--</strong></div>
+        <div class="status-box"><span>Pompa Air</span><strong id="pumpCondition">--</strong></div>
+        <div class="status-box"><span>Koneksi Database</span><strong id="firebaseStatus">--</strong></div>
+        <div class="status-box"><span>Data Terakhir</span><strong id="lastUpdate">--</strong></div>
+      </article>
+    </section>
+
+    <p id="errorMessage" class="error-message" role="status"></p>
+    <footer>Smart Garden IoT © 2026 | ESP32 + Firebase Realtime Database</footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
